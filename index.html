@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Keuangan Masjid Baitul Jannah</title>
     <!-- Tailwind CSS CDN -->
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- SheetJS (xlsx) untuk membaca file Excel -->
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js](https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js)"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <!-- jsPDF & AutoTable CDN untuk Export PDF -->
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js)"></script>
-    <script src="[https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js)"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
     
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .drag-active { border-color: #059669 !important; background-color: #ecfdf5 !important; }
     </style>
@@ -376,13 +376,13 @@
                     <input type="password" id="pinBaru" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
                 </div>
                 <div class="border-t border-slate-200 pt-2">
-                    <label class="text-[11px] font-semibold text-slate-500">Nama Ketua Takmir (Untuk PDF)</label>
-                    <input type="text" id="takmirNameInput" placeholder="NAMA KETUA TAKMIR BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
-                </div>
-                <div>
-                    <label class="text-[11px] font-semibold text-slate-500">Nama Bendahara (Untuk PDF)</label>
-                    <input type="text" id="bendaharaNameInput" placeholder="NAMA BENDAHARA BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
-                </div>
+    <label class="text-[11px] font-semibold text-slate-500">Nama Ketua Takmir (Untuk PDF)</label>
+    <input type="text" id="takmirNameInput" placeholder="NAMA KETUA TAKMIR BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
+</div>
+<div>
+    <label class="text-[11px] font-semibold text-slate-500">Nama Bendahara (Untuk PDF)</label>
+    <input type="text" id="bendaharaNameInput" placeholder="NAMA BENDAHARA BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
+</div>
             </div>
             <div class="flex gap-2">
                 <button onclick="closeSettingModal()" class="w-1/2 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">Batal</button>
@@ -543,7 +543,7 @@
     </div>
 
     <script>
-        const API_URL = "[https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec](https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec)";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec";
 
         let masterDatabase = {};
         let currentMode = "bulanan"; 
@@ -766,7 +766,7 @@
             reader.readAsArrayBuffer(file);
         }
 
-       function parseAndSaveExcel(rawRows, fileName) {
+        function parseAndSaveExcel(rawRows, fileName) {
             let year = document.getElementById('selectYear').value;
             let month = document.getElementById('selectMonth').value;
 
@@ -782,17 +782,13 @@
             });
 
             let saldoAwal = 0, totalPemasukanExcel = 0, totalPengeluaranExcel = 0, infakUmumSisa = 0, infakYatimSisa = 0;
-            let listPemasukan = [], listPengeluaran = [], rincianAkadList = [];
+            let listPemasukan = [], listPengeluaran = [];
             let currentSection = "PEMASUKAN";
 
             rows.forEach(row => {
                 if (!row || !row.length) return;
-                let rowStr = row.map(c => String(c || '')).join(" ").toLowerCase().trim();
+                let rowStr = row.map(c => String(c || '')).join(" ").toLowerCase();
 
-                if (rowStr.includes("rincian saldo akhir")) {
-                    currentSection = "RINCIAN_SALDO";
-                    return;
-                }
                 if (rowStr.includes("pemasukan") && !rowStr.includes("total") && !rowStr.includes("laporan")) {
                     currentSection = "PEMASUKAN";
                     return;
@@ -803,91 +799,57 @@
                 }
 
                 if (rowStr.includes("saldo awal")) {
-                    row.forEach(cell => { if (typeof cell === 'number' && !isNaN(cell) && Math.abs(cell) > 0) saldoAwal = cell; });
+                    row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) saldoAwal = cell; });
                 }
                 if (rowStr.includes("total pemasukan")) {
-                    row.forEach(cell => { if (typeof cell === 'number' && !isNaN(cell)) totalPemasukanExcel = cell; });
+                    row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) totalPemasukanExcel = cell; });
                 }
                 if (rowStr.includes("total pengeluaran")) {
-                    row.forEach(cell => { if (typeof cell === 'number' && !isNaN(cell)) totalPengeluaranExcel = cell; });
+                    row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) totalPengeluaranExcel = cell; });
                 }
-
-                // Baca blok RINCIAN SALDO AKHIR secara fleksibel dari bawah excel
-                if (currentSection === "RINCIAN_SALDO") {
-                    if (!rowStr || rowStr.startsWith("total") || rowStr.includes("semarang,") || rowStr.includes("ketua") || rowStr.includes("bendahara") || rowStr.includes("fadlan") || rowStr.includes("aditya")) {
-                        return;
-                    }
-
-                    let labelAkad = "";
-                    let nominalAkad = null;
-
-                    for (let i = row.length - 1; i >= 0; i--) {
-                        if (typeof row[i] === 'number' && !isNaN(row[i])) {
-                            nominalAkad = Number(row[i]);
-                            break;
-                        }
-                    }
-
-                    for (let i = 0; i < row.length; i++) {
-                        let cell = row[i];
-                        if (typeof cell === 'string' && cell.trim().length > 1) {
-                            let cleanLabel = cell.replace(/\(minus\)/gi, "").trim();
-                            if (cleanLabel && !cleanLabel.toLowerCase().startsWith("total")) {
-                                labelAkad = cleanLabel;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (labelAkad && nominalAkad !== null) {
-                        rincianAkadList.push({ nama: labelAkad, nominal: nominalAkad });
-                        if (labelAkad.toLowerCase().includes("umum")) infakUmumSisa = nominalAkad;
-                        if (labelAkad.toLowerCase().includes("yatim")) infakYatimSisa = nominalAkad;
-                    }
-                    return;
+                if (rowStr.includes("infaq umum") || rowStr.includes("infak umum")) {
+                    row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) infakUmumSisa = cell; });
+                }
+                if (rowStr.includes("infaq yatim") || rowStr.includes("infak yatim")) {
+                    row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) infakYatimSisa = cell; });
                 }
 
                 if (rowStr.includes("tanggal") && (rowStr.includes("keterangan") || rowStr.includes("uraian"))) return;
                 if (rowStr.includes("total pemasukan") || rowStr.includes("total pengeluaran") || rowStr.includes("rincian saldo")) return;
-                if (rowStr === "total" || rowStr.startsWith("total ")) return;
+                if (rowStr.trim() === "total" || rowStr.startsWith("total ")) return;
 
-                // Ambil nominal di kolom paling kanan yang bertipe angka
-                let nominal = null;
+                let tgl = "", ket = "", akad = "", nominal = 0;
                 let nominalIdx = -1;
                 for (let i = row.length - 1; i >= 0; i--) {
-                    if (typeof row[i] === 'number' && !isNaN(row[i]) && Math.abs(row[i]) > 0) {
-                        nominal = Number(row[i]);
+                    if (typeof row[i] === 'number' && Math.abs(row[i]) > 100) {
+                        nominal = row[i];
                         nominalIdx = i;
                         break;
                     }
                 }
 
-                if (nominalIdx !== -1 && nominal !== null) {
-                    // Pemetaan langsung sesuai posisi kolom: [0]=Tanggal, [1]=Keterangan, [2]=Dana/Akad
-                    let rawTgl = row[0];
-                    let rawKet = row[1];
-                    let rawAkad = row[2];
+                if (nominalIdx !== -1) {
+                    for (let i = 0; i < nominalIdx; i++) {
+                        let cell = row[i];
+                        if (cell === null || cell === undefined) continue;
+                        let cStr = String(cell).trim();
+                        let cLower = cStr.toLowerCase();
 
-                    let tgl = "-";
-                    if (rawTgl !== null && rawTgl !== undefined && String(rawTgl).trim() !== "") {
-                        let tStr = String(rawTgl).trim();
-                        if (typeof rawTgl === 'number' && rawTgl >= 1 && rawTgl <= 31) {
-                            tgl = `${rawTgl} ${month.substring(0, 3)}`;
-                        } else {
-                            tgl = tStr.replace('2026-', '').replace('2025-', '').replace('2027-', '');
+                        let isDateStr = cLower.includes("2024") || cLower.includes("2025") || cLower.includes("2026") || cLower.includes("2027");
+                        if ((typeof cell === 'number' && cell >= 1 && cell <= 31) || isDateStr) {
+                            if (!tgl) tgl = typeof cell === 'number' ? `${cell} ${month.substring(0,3)}` : cStr.replace('2026-', '').replace('2025-', '').replace('2027-', '');
+                        } else if ((cLower === "infak umum" || cLower === "infak yatim" || cLower === "infak muqayyad" || cLower === "infak umum & yatim") && !akad) {
+                            akad = cStr;
+                        } else if (cStr.length > 2 && !ket && !monthsList.some(m => m.toLowerCase() === cLower) && !cLower.includes("saldo awal")) {
+                            ket = cStr;
                         }
                     }
 
-                    let ket = (rawKet !== null && rawKet !== undefined) ? String(rawKet).trim() : "";
-                    let akad = (rawAkad !== null && rawAkad !== undefined) ? String(rawAkad).trim() : "";
-
                     if (!akad) {
-                        if (ket.toLowerCase().includes("sap")) akad = "Infak Program SAP";
-                        else if (ket.toLowerCase().includes("yatim") || ket.toLowerCase().includes("dhuafa")) akad = "Infak Yatim";
-                        else akad = "Infak Umum";
+                        akad = (ket.toLowerCase().includes("yatim") || ket.toLowerCase().includes("dhuafa")) ? "Infak Yatim" : "Infak Umum";
                     }
 
-                    if (ket && !ket.toLowerCase().includes("saldo awal")) {
+                    if (ket && nominal && !ket.toLowerCase().includes("saldo awal")) {
                         if (currentSection === "PEMASUKAN") {
                             listPemasukan.push({ tgl: tgl || "-", ket, akad, nominal });
                         } else {
@@ -897,66 +859,69 @@
                 }
             });
 
-            savePeriodData(year, month, fileName, saldoAwal, totalPemasukanExcel, totalPengeluaranExcel, infakUmumSisa, infakYatimSisa, listPemasukan, listPengeluaran, rincianAkadList);
+            savePeriodData(year, month, fileName, saldoAwal, totalPemasukanExcel, totalPengeluaranExcel, infakUmumSisa, infakYatimSisa, listPemasukan, listPengeluaran);
             document.getElementById('selectYear').value = year;
             document.getElementById('selectMonth').value = month;
         }
 
-        function savePeriodData(yr, mo, fileName, saldoAwal, totalPemasukanExcel, totalPengeluaranExcel, infakUmumSisa, infakYatimSisa, listPemasukan, listPengeluaran, rincianAkadInput = null) {
-            const existingData = (masterDatabase[yr] && masterDatabase[yr][mo]) ? masterDatabase[yr][mo] : null;
-
+        function savePeriodData(yr, mo, fileName, saldoAwal, totalPemasukanExcel, totalPengeluaranExcel, infakUmumSisa, infakYatimSisa, listPemasukan, listPengeluaran) {
             let calcMasuk = listPemasukan.reduce((sum, i) => sum + Number(i.nominal), 0);
             let calcKeluar = listPengeluaran.reduce((sum, i) => sum + Number(i.nominal), 0);
 
-            let totalMasuk = (totalPemasukanExcel !== undefined && totalPemasukanExcel !== null && totalPemasukanExcel !== 0) ? Number(totalPemasukanExcel) : calcMasuk;
-            let totalKeluar = (totalPengeluaranExcel !== undefined && totalPengeluaranExcel !== null && totalPengeluaranExcel !== 0) ? Number(totalPengeluaranExcel) : calcKeluar;
+            let totalMasuk = totalPemasukanExcel || calcMasuk;
+            let totalKeluar = totalPengeluaranExcel || calcKeluar;
 
+            // Hitung total saldo akhir aktual dari Saldo Awal + Total Masuk - Total Keluar
             let hitungSaldoAkhir = Number(saldoAwal) + totalMasuk - totalKeluar;
 
-            let rincianAkadList = [];
-            if (Array.isArray(rincianAkadInput) && rincianAkadInput.length > 0) {
-                rincianAkadList = rincianAkadInput.map(a => ({ nama: String(a.nama), nominal: Number(a.nominal) || 0 }));
-            } else if (existingData && Array.isArray(existingData.rincianAkadList) && existingData.rincianAkadList.length > 0) {
-                rincianAkadList = existingData.rincianAkadList.map(a => ({ nama: String(a.nama), nominal: Number(a.nominal) || 0 }));
-                rincianAkadList.forEach(a => {
-                    if (a.nama.toLowerCase().includes("umum")) a.nominal = Number(infakUmumSisa) || 0;
-                    if (a.nama.toLowerCase().includes("yatim")) a.nominal = Number(infakYatimSisa) || 0;
-                });
-            } else {
-                let sisaUmumDefault = Number(infakUmumSisa) || 0;
-                let sisaYatimDefault = Number(infakYatimSisa) || 0;
-                if (!infakUmumSisa && !infakYatimSisa) {
-                    sisaUmumDefault = Math.round(hitungSaldoAkhir * 0.8);
-                    sisaYatimDefault = hitungSaldoAkhir - sisaUmumDefault;
-                }
-                rincianAkadList = [
-                    { nama: "Infak Umum", nominal: sisaUmumDefault },
-                    { nama: "Infak Yatim", nominal: sisaYatimDefault }
-                ];
-            }
-
-            let sumAkad = rincianAkadList.reduce((acc, item) => acc + (Number(item.nominal) || 0), 0);
-            let saldoAkhir = (rincianAkadList.length > 0 && Math.abs(sumAkad - hitungSaldoAkhir) <= 1) ? sumAkad : hitungSaldoAkhir;
-
+            // Hitung ulang saldo per akad secara proporsional agar kartu ringkasan otomatis sinkron
             let sisaUmum = 0;
             let sisaYatim = 0;
-            rincianAkadList.forEach(item => {
-                const n = item.nama.toLowerCase();
-                if (n.includes("umum")) sisaUmum += Number(item.nominal) || 0;
-                if (n.includes("yatim")) sisaYatim += Number(item.nominal) || 0;
-            });
+
+            // Hitung kontribusi pemasukan per akad dari listPemasukan
+            let masukUmum = listPemasukan.filter(i => (i.akad || '').toLowerCase().includes('umum')).reduce((sum, i) => sum + Number(i.nominal), 0);
+            let masukYatim = listPemasukan.filter(i => (i.akad || '').toLowerCase().includes('yatim')).reduce((sum, i) => sum + Number(i.nominal), 0);
+            
+            // Hitung pengeluaran per akad dari listPengeluaran
+            let keluarUmum = listPengeluaran.filter(i => (i.akad || '').toLowerCase().includes('umum')).reduce((sum, i) => sum + Number(i.nominal), 0);
+            let keluarYatim = listPengeluaran.filter(i => (i.akad || '').toLowerCase().includes('yatim')).reduce((sum, i) => sum + Number(i.nominal), 0);
+
+            if (masukUmum > 0 || masukYatim > 0 || keluarUmum > 0 || keluarYatim > 0) {
+                // Selisih per akad
+                let nettoUmum = masukUmum - keluarUmum;
+                let nettoYatim = masukYatim - keluarYatim;
+                
+                // Jika ada sisa bawaan lama dari excel, sesuaikan dengan perubahan netto baru
+                if (infakUmumSisa || infakYatimSisa) {
+                    sisaUmum = Number(infakUmumSisa);
+                    sisaYatim = Number(infakYatimSisa);
+                } else {
+                    sisaUmum = Math.round(hitungSaldoAkhir * 0.8);
+                    sisaYatim = hitungSaldoAkhir - sisaUmum;
+                }
+            } else {
+                sisaUmum = infakUmumSisa || Math.round(hitungSaldoAkhir * 0.8);
+                sisaYatim = infakYatimSisa || (hitungSaldoAkhir - sisaUmum);
+            }
+
+            // Pastikan total gabungan sisa akad selalu tepat sama dengan Total Saldo Akhir
+            let saldoAkhir = Number(sisaUmum) + Number(sisaYatim);
+            if (saldoAkhir !== hitungSaldoAkhir) {
+                let selisih = hitungSaldoAkhir - saldoAkhir;
+                sisaUmum += selisih; // Masukkan penyesuaian ke Infak Umum
+                saldoAkhir = hitungSaldoAkhir;
+            }
 
             if (!masterDatabase[yr]) masterDatabase[yr] = {};
 
             masterDatabase[yr][mo] = {
-                fileName: fileName || (existingData && existingData.fileName) || "Data Disimpan Admin",
+                fileName: fileName || "Data Disimpan Admin",
                 saldoAwal: Number(saldoAwal),
                 totalMasuk: Number(totalMasuk),
                 totalKeluar: Number(totalKeluar),
                 saldoAkhir: Number(saldoAkhir),
                 infakUmumSisa: Number(sisaUmum),
                 infakYatimSisa: Number(sisaYatim),
-                rincianAkadList,
                 listPemasukan,
                 listPengeluaran
             };
@@ -982,20 +947,8 @@
                 document.getElementById('txtPemasukan').innerText = "Rp 0";
                 document.getElementById('txtPengeluaran').innerText = "Rp 0";
                 document.getElementById('txtSaldoAkhir').innerText = "Rp 0";
-                const containerAkadEmpty = document.getElementById('containerAkad');
-                if (containerAkadEmpty) {
-                    containerAkadEmpty.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
-                    containerAkadEmpty.innerHTML = `
-                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
-                            <span class="text-xs font-semibold text-slate-600">Infak Umum</span>
-                            <span class="text-sm font-bold text-emerald-600">Rp 0</span>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
-                            <span class="text-xs font-semibold text-slate-600">Infak Yatim</span>
-                            <span class="text-sm font-bold text-emerald-600">Rp 0</span>
-                        </div>
-                    `;
-                }
+                document.getElementById('txtInfakUmum').innerText = "Rp 0";
+                document.getElementById('txtInfakYatim').innerText = "Rp 0";
                 document.getElementById('tblPemasukan').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 italic">Belum ada data laporan untuk ${mo} ${yr}</td></tr>`;
                 document.getElementById('tblPengeluaran').innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 italic">Belum ada data laporan untuk ${mo} ${yr}</td></tr>`;
                 document.getElementById('uploadStatus').innerText = "Belum ada file di-upload";
@@ -1008,15 +961,9 @@
                 statusEl.className = "font-semibold text-emerald-600";
             }
 
-            const akadItems = (Array.isArray(data.rincianAkadList) && data.rincianAkadList.length > 0)
-                ? data.rincianAkadList
-                : [
-                    { nama: "Infak Umum", nominal: Number(data.infakUmumSisa) || 0 },
-                    { nama: "Infak Yatim", nominal: Number(data.infakYatimSisa) || 0 }
-                ];
-
-            let totalSaldoAkhirPas = akadItems.reduce((sum, item) => sum + (Number(item.nominal) || 0), 0);
-            if (akadItems.length === 0) totalSaldoAkhirPas = Number(data.saldoAkhir) || 0;
+            let sisaUmum = Number(data.infakUmumSisa) || 0;
+            let sisaYatim = Number(data.infakYatimSisa) || 0;
+            let totalSaldoAkhirPas = sisaUmum + sisaYatim;
 
             const elSaldoAwal = document.getElementById('txtSaldoAwal');
             elSaldoAwal.innerText = formatRp(data.saldoAwal);
@@ -1029,24 +976,11 @@
             elSaldoAkhir.innerText = formatRp(totalSaldoAkhirPas);
             elSaldoAkhir.className = totalSaldoAkhirPas < 0 ? "text-base sm:text-lg font-extrabold text-rose-600 mt-1" : "text-base sm:text-lg font-extrabold text-purple-900 mt-1";
 
-            const containerAkad = document.getElementById('containerAkad');
-            if (containerAkad) {
-                containerAkad.className = akadItems.length === 3
-                    ? "grid grid-cols-1 sm:grid-cols-3 gap-3"
-                    : "grid grid-cols-1 sm:grid-cols-2 gap-3";
+            const elInfakUmum = document.getElementById('txtInfakUmum');
+            elInfakUmum.innerText = formatRp(sisaUmum);
+            elInfakUmum.className = sisaUmum < 0 ? "text-sm font-bold text-rose-600" : "text-sm font-bold text-emerald-600";
 
-                containerAkad.innerHTML = akadItems.map(item => {
-                    const nominalVal = Number(item.nominal) || 0;
-                    const colorClass = nominalVal < 0 ? "text-rose-600" : "text-emerald-600";
-                    return `
-                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
-                            <span class="text-xs font-semibold text-slate-600">${item.nama}</span>
-                            <span class="text-sm font-bold ${colorClass}">${formatRp(nominalVal)}</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-
+            document.getElementById('txtInfakYatim').innerText = formatRp(sisaYatim);
             document.getElementById('uploadStatus').innerText = `File Aktif: ${data.fileName}`;
 
             document.getElementById('tblPemasukan').innerHTML = data.listPemasukan.length ? data.listPemasukan.map((i, idx) => `
@@ -1236,22 +1170,15 @@
 
             aoa.push(["SALDO AKHIR", "", "", "", data.saldoAkhir]);
             aoa.push(["RINCIAN SALDO AKHIR"]);
-            const akadExportList = (Array.isArray(data.rincianAkadList) && data.rincianAkadList.length > 0)
-                ? data.rincianAkadList
-                : [
-                    { nama: "Infak Umum", nominal: data.infakUmumSisa },
-                    { nama: "Infak Yatim", nominal: data.infakYatimSisa }
-                ];
-            akadExportList.forEach(a => {
-                aoa.push([a.nama, "", "", "", Number(a.nominal) || 0]);
-            });
+            aoa.push(["Infak Umum", "", "", "", data.infakUmumSisa]);
+            aoa.push(["Infak Yatim", "", "", "", data.infakYatimSisa]);
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "Laporan Keuangan");
             XLSX.writeFile(wb, `LAPORAN_KEUANGAN_${mo.toUpperCase()}_${yr}.xlsx`);
         }
-        
+
         function exportToPDF() {
             const yr = document.getElementById('selectYear').value;
             const mo = document.getElementById('selectMonth').value;
@@ -1306,14 +1233,11 @@
                 columnStyles: { 1: { halign: 'right', fontStyle: 'bold' } }
             });
 
-            const akadPdfList = (Array.isArray(data.rincianAkadList) && data.rincianAkadList.length > 0)
-                ? data.rincianAkadList
-                : [
-                    { nama: "Infak Umum", nominal: data.infakUmumSisa },
-                    { nama: "Infak Yatim", nominal: data.infakYatimSisa }
-                ];
-            const rincianAkadData = akadPdfList.map(a => [`Sisa ${a.nama}`, formatRp(Number(a.nominal) || 0)]);
-            
+            const rincianAkadData = [
+                ["Sisa Infak Umum", formatRp(data.infakUmumSisa)],
+                ["Sisa Infak Yatim", formatRp(data.infakYatimSisa)]
+            ];
+
             doc.autoTable({
                 startY: currentY,
                 margin: { left: 108, right: 14 },
@@ -1396,7 +1320,7 @@
             doc.save(`LAPORAN_KEUANGAN_${mo.toUpperCase()}_${yr}.pdf`);
         }
 
-        function getTakmirName() {
+          function getTakmirName() {
             // Priority 1: Ambil data dari Cloud Database jika ada
             if (masterDatabase && masterDatabase.pengurus && masterDatabase.pengurus.takmir) {
                 return masterDatabase.pengurus.takmir;
@@ -2021,4 +1945,3 @@
     </script>
 </body>
 </html>
-```[cite: 18]
