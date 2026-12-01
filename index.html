@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Keuangan Masjid Baitul Jannah</title>
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <!-- SheetJS (xlsx) untuk membaca file Excel -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="[https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js](https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js)"></script>
     <!-- jsPDF & AutoTable CDN untuk Export PDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="[https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js)"></script>
+    <script src="[https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js](https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js)"></script>
     
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
     <style>
         .drag-active { border-color: #059669 !important; background-color: #ecfdf5 !important; }
     </style>
@@ -376,13 +376,13 @@
                     <input type="password" id="pinBaru" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
                 </div>
                 <div class="border-t border-slate-200 pt-2">
-    <label class="text-[11px] font-semibold text-slate-500">Nama Ketua Takmir (Untuk PDF)</label>
-    <input type="text" id="takmirNameInput" placeholder="NAMA KETUA TAKMIR BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
-</div>
-<div>
-    <label class="text-[11px] font-semibold text-slate-500">Nama Bendahara (Untuk PDF)</label>
-    <input type="text" id="bendaharaNameInput" placeholder="NAMA BENDAHARA BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
-</div>
+                    <label class="text-[11px] font-semibold text-slate-500">Nama Ketua Takmir (Untuk PDF)</label>
+                    <input type="text" id="takmirNameInput" placeholder="NAMA KETUA TAKMIR BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
+                </div>
+                <div>
+                    <label class="text-[11px] font-semibold text-slate-500">Nama Bendahara (Untuk PDF)</label>
+                    <input type="text" id="bendaharaNameInput" placeholder="NAMA BENDAHARA BARU ANDA" class="w-full border border-slate-300 p-2 rounded-lg text-sm mt-1">
+                </div>
             </div>
             <div class="flex gap-2">
                 <button onclick="closeSettingModal()" class="w-1/2 py-2 text-xs font-semibold text-slate-600 bg-slate-100 rounded-lg">Batal</button>
@@ -543,7 +543,7 @@
     </div>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec";
+        const API_URL = "[https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec](https://script.google.com/macros/s/AKfycbyh-XsQEV-pEkuo1y9K2aUy_Yszr1RZvVPwCFPR3NVqtJNReBfbAtl88z-KOCYWGgbvbQ/exec)";
 
         let masterDatabase = {};
         let currentMode = "bulanan"; 
@@ -1077,7 +1077,6 @@
 
             checkAdminSession();
         }
-```[cite: 15]
 
         // --- EDIT & DELETE TRANSAKSI BULANAN ---
         function openEditModal(type, index) {
@@ -1235,7 +1234,7 @@
             aoa.push(["Total Pengeluaran", "", "", data.totalKeluar]);
             aoa.push([]);
 
-         aoa.push(["SALDO AKHIR", "", "", "", data.saldoAkhir]);
+            aoa.push(["SALDO AKHIR", "", "", "", data.saldoAkhir]);
             aoa.push(["RINCIAN SALDO AKHIR"]);
             const akadExportList = (Array.isArray(data.rincianAkadList) && data.rincianAkadList.length > 0)
                 ? data.rincianAkadList
@@ -1397,7 +1396,7 @@
             doc.save(`LAPORAN_KEUANGAN_${mo.toUpperCase()}_${yr}.pdf`);
         }
 
-          function getTakmirName() {
+        function getTakmirName() {
             // Priority 1: Ambil data dari Cloud Database jika ada
             if (masterDatabase && masterDatabase.pengurus && masterDatabase.pengurus.takmir) {
                 return masterDatabase.pengurus.takmir;
@@ -1556,14 +1555,7 @@
                 tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 italic">Belum ada data transaksi untuk pekan ini</td></tr>`;
             }
 
-            const akadItems = (Array.isArray(data.rincianAkadList) && data.rincianAkadList.length > 0)
-                ? data.rincianAkadList
-                : [
-                    { nama: "Infak Umum", nominal: Number(data.infakUmumSisa) || 0 },
-                    { nama: "Infak Yatim", nominal: Number(data.infakYatimSisa) || 0 }
-                ];
-
-const containerAkad = document.getElementById('containerJumatAkad');
+            const containerAkad = document.getElementById('containerJumatAkad');
             if (containerAkad) {
                 const listAkad = weekData.rincianAkad || [];
                 if (listAkad.length > 0) {
@@ -1584,156 +1576,6 @@ const containerAkad = document.getElementById('containerJumatAkad');
 
             checkAdminSession();
         }
-```[cite: 19]
-
----
-
-### 2. Perbaikan Pembacaan Transaksi & Rincian Saldo di `parseAndSaveExcel()`
-
-Pastikan `parseAndSaveExcel()` memakai kode berikut agar kolom **Tanggal (`[0]`)**, **Keterangan (`[1]`)**, **Dana/Akad (`[2]`)**, **Nominal**, serta blok **`RINCIAN SALDO AKHIR`** di bawah Excel terbaca seluruhnya dengan tepat:
-
-```javascript
-        function parseAndSaveExcel(rawRows, fileName) {
-            let year = document.getElementById('selectYear').value;
-            let month = document.getElementById('selectMonth').value;
-
-            const monthsList = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-            monthsList.forEach(m => {
-                if(fileName.toLowerCase().includes(m.toLowerCase())) month = m;
-            });
-
-            let rows = rawRows.map(row => {
-                if (!row) return [];
-                let firstValidIdx = row.findIndex(cell => cell !== null && cell !== undefined && String(cell).trim() !== "");
-                return firstValidIdx > 0 ? row.slice(firstValidIdx) : row;
-            });
-
-            let saldoAwal = 0, totalPemasukanExcel = 0, totalPengeluaranExcel = 0, infakUmumSisa = 0, infakYatimSisa = 0;
-            let listPemasukan = [], listPengeluaran = [], rincianAkadList = [];
-            let currentSection = "PEMASUKAN";
-
-            rows.forEach(row => {
-                if (!row || !row.length) return;
-                let rowStr = row.map(c => String(c || '')).join(" ").toLowerCase().trim();
-
-                if (rowStr.includes("rincian saldo akhir")) {
-                    currentSection = "RINCIAN_SALDO";
-                    return;
-                }
-                if (rowStr.includes("pemasukan") && !rowStr.includes("total") && !rowStr.includes("laporan")) {
-                    currentSection = "PEMASUKAN";
-                    return;
-                }
-                if (rowStr.includes("pengeluaran") && !rowStr.includes("total")) {
-                    currentSection = "PENGELUARAN";
-                    return;
-                }
-
-                if (rowStr.includes("saldo awal")) {
-                    row.forEach(cell => {
-                        if (typeof cell === 'number' && !isNaN(cell) && Math.abs(cell) > 0) saldoAwal = Number(cell);
-                    });
-                }
-                if (rowStr.includes("total pemasukan")) {
-                    row.forEach(cell => {
-                        if (typeof cell === 'number' && !isNaN(cell)) totalPemasukanExcel = Number(cell);
-                    });
-                }
-                if (rowStr.includes("total pengeluaran")) {
-                    row.forEach(cell => {
-                        if (typeof cell === 'number' && !isNaN(cell)) totalPengeluaranExcel = Number(cell);
-                    });
-                }
-
-                if (currentSection === "RINCIAN_SALDO") {
-                    if (!rowStr || rowStr.startsWith("total") || rowStr.includes("semarang,") || rowStr.includes("ketua") || rowStr.includes("bendahara") || rowStr.includes("fadlan") || rowStr.includes("aditya")) {
-                        return;
-                    }
-
-                    let labelAkad = "";
-                    let nominalAkad = null;
-
-                    for (let i = row.length - 1; i >= 0; i--) {
-                        if (typeof row[i] === 'number' && !isNaN(row[i])) {
-                            nominalAkad = Number(row[i]);
-                            break;
-                        }
-                    }
-
-                    for (let i = 0; i < row.length; i++) {
-                        let cell = row[i];
-                        if (typeof cell === 'string' && cell.trim().length > 1) {
-                            let cleanLabel = cell.replace(/\(minus\)/gi, "").trim();
-                            if (cleanLabel && !cleanLabel.toLowerCase().startsWith("total")) {
-                                labelAkad = cleanLabel;
-                                break;
-                            }
-                        }
-                    }
-
-                    if (labelAkad && nominalAkad !== null) {
-                        rincianAkadList.push({ nama: labelAkad, nominal: nominalAkad });
-                        if (labelAkad.toLowerCase().includes("umum")) infakUmumSisa = nominalAkad;
-                        if (labelAkad.toLowerCase().includes("yatim")) infakYatimSisa = nominalAkad;
-                    }
-                    return;
-                }
-
-                if (rowStr.includes("tanggal") && (rowStr.includes("keterangan") || rowStr.includes("uraian"))) return;
-                if (rowStr.includes("total pemasukan") || rowStr.includes("total pengeluaran") || rowStr.includes("rincian saldo")) return;
-                if (rowStr === "total" || rowStr.startsWith("total ")) return;
-
-                let nominal = null;
-                let nominalIdx = -1;
-                for (let i = row.length - 1; i >= 0; i--) {
-                    if (typeof row[i] === 'number' && !isNaN(row[i]) && Math.abs(row[i]) > 0) {
-                        nominal = Number(row[i]);
-                        nominalIdx = i;
-                        break;
-                    }
-                }
-
-                if (nominalIdx !== -1 && nominal !== null) {
-                    let rawTgl = row[0];
-                    let rawKet = row[1];
-                    let rawAkad = row[2];
-
-                    let tgl = "-";
-                    if (rawTgl !== null && rawTgl !== undefined && String(rawTgl).trim() !== "") {
-                        let tStr = String(rawTgl).trim();
-                        if (typeof rawTgl === 'number' && rawTgl >= 1 && rawTgl <= 31) {
-                            tgl = `${rawTgl} ${month.substring(0, 3)}`;
-                        } else {
-                            tgl = tStr.replace('2026-', '').replace('2025-', '').replace('2027-', '');
-                        }
-                    }
-
-                    let ket = (rawKet !== null && rawKet !== undefined) ? String(rawKet).trim() : "";
-                    let akad = (rawAkad !== null && rawAkad !== undefined) ? String(rawAkad).trim() : "";
-
-                    if (!akad) {
-                        if (ket.toLowerCase().includes("sap")) akad = "Infak Program SAP";
-                        else if (ket.toLowerCase().includes("yatim") || ket.toLowerCase().includes("dhuafa")) akad = "Infak Yatim";
-                        else akad = "Infak Umum";
-                    }
-
-                    if (ket && !ket.toLowerCase().includes("saldo awal")) {
-                        if (currentSection === "PEMASUKAN") {
-                            listPemasukan.push({ tgl: tgl || "-", ket, akad, nominal });
-                        } else {
-                            listPengeluaran.push({ tgl: tgl || "-", ket, akad, nominal });
-                        }
-                    }
-                }
-            });
-
-            savePeriodData(year, month, fileName, saldoAwal, totalPemasukanExcel, totalPengeluaranExcel, infakUmumSisa, infakYatimSisa, listPemasukan, listPengeluaran, rincianAkadList);
-            document.getElementById('selectYear').value = year;
-            document.getElementById('selectMonth').value = month;
-        }
-```[cite: 15, 19]
-
-Setelah memperbaiki bagian akhir `renderJumatPeriod()` di atas, seluruh skrip dapat dijalankan kembali sehingga tombol login admin berfungsi dan data dari Cloud maupun Excel terbaca penuh.
 
         function openJumatAddModal() { 
             const now = new Date();
@@ -2179,3 +2021,4 @@ Setelah memperbaiki bagian akhir `renderJumatPeriod()` di atas, seluruh skrip da
     </script>
 </body>
 </html>
+```[cite: 18]
