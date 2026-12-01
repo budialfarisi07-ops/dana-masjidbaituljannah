@@ -309,6 +309,13 @@
                         <tbody id="tblPemasukan" class="divide-y divide-slate-100">
                             <tr><td colspan="5" class="py-4 text-center text-slate-400 italic">Belum ada data laporan untuk bulan ini</td></tr>
                         </tbody>
+                        <tfoot>
+                            <tr class="font-bold bg-emerald-50/70 border-t-2 border-emerald-200">
+                                <td colspan="3" class="py-3 text-emerald-900">TOTAL PEMASUKAN</td>
+                                <td id="tblTotalPemasukan" class="py-3 text-right text-emerald-700">Rp 0</td>
+                                <td class="col-action hidden"></td>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>
@@ -332,6 +339,13 @@
                         <tbody id="tblPengeluaran" class="divide-y divide-slate-100">
                             <tr><td colspan="5" class="py-4 text-center text-slate-400 italic">Belum ada data laporan untuk bulan ini</td></tr>
                         </tbody>
+                        <tfoot>
+                            <tr class="font-bold bg-rose-50/70 border-t-2 border-rose-200">
+                                <td colspan="3" class="py-3 text-rose-900">TOTAL PENGELUARAN</td>
+                                <td id="tblTotalPengeluaran" class="py-3 text-right text-rose-700">Rp 0</td>
+                                <td class="col-action hidden"></td>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>
@@ -861,6 +875,7 @@
 
                 if (rowLower.includes("saldo awal")) {
                     row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) saldoAwal = cell; });
+                    return;
                 }
                 if (rowLower.includes("total pemasukan")) {
                     row.forEach(cell => { if (typeof cell === 'number' && Math.abs(cell) > 100) totalPemasukanExcel = cell; });
@@ -996,6 +1011,8 @@
                 document.getElementById('txtPemasukan').innerText = "Rp 0";
                 document.getElementById('txtPengeluaran').innerText = "Rp 0";
                 document.getElementById('txtSaldoAkhir').innerText = "Rp 0";
+                if (document.getElementById('tblTotalPemasukan')) document.getElementById('tblTotalPemasukan').innerText = "Rp 0";
+                if (document.getElementById('tblTotalPengeluaran')) document.getElementById('tblTotalPengeluaran').innerText = "Rp 0";
                 if (containerAkadEl) {
                     containerAkadEl.innerHTML = `
                         <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
@@ -1031,6 +1048,8 @@
 
             document.getElementById('txtPemasukan').innerText = formatRp(data.totalMasuk);
             document.getElementById('txtPengeluaran').innerText = formatRp(data.totalKeluar);
+            if (document.getElementById('tblTotalPemasukan')) document.getElementById('tblTotalPemasukan').innerText = formatRp(data.totalMasuk);
+            if (document.getElementById('tblTotalPengeluaran')) document.getElementById('tblTotalPengeluaran').innerText = formatRp(data.totalKeluar);
             
             const elSaldoAkhir = document.getElementById('txtSaldoAkhir');
             elSaldoAkhir.innerText = formatRp(totalSaldoAkhirPas);
