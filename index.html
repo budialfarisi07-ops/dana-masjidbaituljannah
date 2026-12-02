@@ -301,7 +301,7 @@
                             <tr class="text-slate-400 border-b border-slate-200">
                                 <th class="pb-2 w-20">Tgl</th>
                                 <th class="pb-2">Keterangan</th>
-                                <th class="pb-2 w-28">Dana/Akad</th>
+                                <th class="pb-2 w-28">Akad</th>
                                 <th class="pb-2 text-right">Nominal</th>
                                 <th class="pb-2 text-center col-action hidden w-20">Aksi</th>
                             </tr>
@@ -331,7 +331,7 @@
                             <tr class="text-slate-400 border-b border-slate-200">
                                 <th class="pb-2 w-20">Tgl</th>
                                 <th class="pb-2">Uraian / Keterangan Pengeluaran</th>
-                                <th class="pb-2 w-28">Dana/Akad</th>
+                                <th class="pb-2 w-28">Akad</th>
                                 <th class="pb-2 text-right">Nominal</th>
                                 <th class="pb-2 text-center col-action hidden w-20">Aksi</th>
                             </tr>
@@ -1267,7 +1267,7 @@
                 [],
                 ["SALDO AWAL", "", "", "", data.saldoAwal],
                 ["PEMASUKAN"],
-                ["Tanggal", "Keterangan", "Dana/Akad", "Nominal"]
+                ["Tanggal", "Keterangan", "Akad", "Nominal"]
             ];
 
             (data.listPemasukan || []).forEach(i => {
@@ -1277,7 +1277,7 @@
             aoa.push([]);
 
             aoa.push(["PENGELUARAN"]);
-            aoa.push(["Tanggal", "Keterangan", "Dana/Akad", "Nominal"]);
+            aoa.push(["Tanggal", "Keterangan", "Akad", "Nominal"]);
             (data.listPengeluaran || []).forEach(i => {
                 aoa.push([i.tgl || "-", i.ket, i.akad, Number(i.nominal)]);
             });
