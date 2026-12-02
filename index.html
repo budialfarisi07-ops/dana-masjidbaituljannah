@@ -80,17 +80,17 @@
                 <i class="fa-solid fa-calendar-days"></i> Laporan Bulanan
             </button>
             <button id="btnTabJumat" onclick="switchMode('jumat')" class="bg-white text-slate-600 hover:bg-emerald-50 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm border-2 border-slate-200 flex items-center gap-2 transition">
-                <i class="fa-solid fa-mosque"></i> Laporan Pekan Jumat
+                <i class="fa-solid fa-mosque"></i> Laporan Pekanan
             </button>
         </div>
 
-        <!-- DASHBOARD KHUSUS LAPORAN PEKAN JUMAT -->
+        <!-- DASHBOARD KHUSUS Laporan Pekanan -->
         <div id="sectionJumat" class="hidden">
             <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
                     <div>
                         <h2 class="font-bold text-emerald-900 text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-kaaba text-emerald-700"></i> Laporan Pekan Jumat
+                            <i class="fa-solid fa-kaaba text-emerald-700"></i> Laporan Pekanan
                         </h2>
                         <p class="text-xs text-emerald-700">Periode Transaksi Mingguan (Jumat s/d Kamis)</p>
                     </div>
@@ -1810,7 +1810,7 @@
 
                 syncToCloud(masterDatabase);
                 renderJumatPeriod();
-                alert(`Laporan Pekan Jumat Berhasil Di-upload ke Periode: ${rangeInfo.label}!`);
+                alert(`Laporan Pekanan Berhasil Di-upload ke Periode: ${rangeInfo.label}!`);
             };
             reader.readAsArrayBuffer(file);
         }
@@ -1921,7 +1921,7 @@
 
             doc.setFontSize(12);
             doc.setFont("helvetica", "bold");
-            doc.text("LAPORAN PEKAN JUMAT", 14, 28);
+            doc.text("Laporan Pekanan", 14, 28);
             doc.setFontSize(9);
             doc.setFont("helvetica", "normal");
             doc.text(`Periode: ${rangeInfo.label}`, 14, 33);
