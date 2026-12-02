@@ -177,15 +177,15 @@
                     <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 font-bold text-slate-800 text-sm flex justify-between items-center">
                         <span><i class="fa-solid fa-list-check text-emerald-600 mr-1.5"></i> Detail Transaksi Pekan Ini</span>
                     </div>
-                    <div class="p-4 overflow-x-auto">
-                        <table class="w-full text-left text-xs sm:text-sm">
+                    <div class="p-3 sm:p-4 overflow-x-auto">
+                        <table class="w-full min-w-[500px] text-left text-xs sm:text-sm">
                             <thead>
                                 <tr class="text-slate-400 border-b border-slate-200">
-                                    <th class="pb-2 w-28">Tgl</th>
-                                    <th class="pb-2">Keterangan</th>
-                                    <th class="pb-2 text-right w-28 text-emerald-600">Masuk</th>
-                                    <th class="pb-2 text-right w-28 text-rose-600">Keluar</th>
-                                    <th class="pb-2 text-center col-action hidden w-20">Aksi</th>
+                                    <th class="pb-2 pr-2 w-20 whitespace-nowrap">Tgl</th>
+                                    <th class="pb-2 pr-2">Keterangan</th>
+                                    <th class="pb-2 px-2 text-right whitespace-nowrap text-emerald-600">Masuk</th>
+                                    <th class="pb-2 pl-2 text-right whitespace-nowrap text-rose-600">Keluar</th>
+                                    <th class="pb-2 text-center col-action hidden w-16 whitespace-nowrap">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="tblJumatTransaksi" class="divide-y divide-slate-100">
@@ -193,9 +193,9 @@
                             </tbody>
                             <tfoot>
                                 <tr class="font-bold bg-slate-50 border-t border-slate-200">
-                                    <td colspan="2" class="py-3 text-slate-700">TOTAL PEKAN INI</td>
-                                    <td id="jumatTotalMasuk" class="py-3 text-right text-emerald-600">Rp 0</td>
-                                    <td id="jumatTotalKeluar" class="py-3 text-right text-rose-600">Rp 0</td>
+                                    <td colspan="2" class="py-3 pr-2 text-slate-700 whitespace-nowrap">TOTAL PEKAN INI</td>
+                                    <td id="jumatTotalMasuk" class="py-3 px-2 text-right text-emerald-600 whitespace-nowrap">Rp 0</td>
+                                    <td id="jumatTotalKeluar" class="py-3 pl-2 text-right text-rose-600 whitespace-nowrap">Rp 0</td>
                                     <td class="col-action hidden"></td>
                                 </tr>
                             </tfoot>
@@ -295,15 +295,15 @@
                 <div class="bg-emerald-50 px-4 py-3 border-b border-emerald-100 font-bold text-emerald-800 text-sm flex justify-between items-center">
                     <span><i class="fa-solid fa-arrow-down text-emerald-600 mr-1.5"></i> Transaksi Pemasukan</span>
                 </div>
-                <div class="p-4 overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm">
+                <div class="p-3 sm:p-4 overflow-x-auto">
+                    <table class="w-full min-w-[520px] text-left text-xs sm:text-sm">
                         <thead>
                             <tr class="text-slate-400 border-b border-slate-200">
-                                <th class="pb-2 w-20">Tgl</th>
-                                <th class="pb-2">Keterangan</th>
-                                <th class="pb-2 w-28">Akad</th>
-                                <th class="pb-2 text-right">Nominal</th>
-                                <th class="pb-2 text-center col-action hidden w-20">Aksi</th>
+                                <th class="pb-2 pr-2 w-16 whitespace-nowrap">Tgl</th>
+                                <th class="pb-2 pr-2">Keterangan</th>
+                                <th class="pb-2 px-2 w-24 whitespace-nowrap">Akad</th>
+                                <th class="pb-2 pl-2 text-right whitespace-nowrap">Nominal</th>
+                                <th class="pb-2 text-center col-action hidden w-16 whitespace-nowrap">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tblPemasukan" class="divide-y divide-slate-100">
@@ -311,8 +311,8 @@
                         </tbody>
                         <tfoot>
                             <tr class="font-bold bg-emerald-50/70 border-t-2 border-emerald-200">
-                                <td colspan="3" class="py-3 text-emerald-900">TOTAL PEMASUKAN</td>
-                                <td id="tblTotalPemasukan" class="py-3 text-right text-emerald-700">Rp 0</td>
+                                <td colspan="3" class="py-3 pr-2 text-emerald-900 whitespace-nowrap">TOTAL PEMASUKAN</td>
+                                <td id="tblTotalPemasukan" class="py-3 pl-2 text-right text-emerald-700 whitespace-nowrap">Rp 0</td>
                                 <td class="col-action hidden"></td>
                             </tr>
                         </tfoot>
@@ -325,15 +325,15 @@
                 <div class="bg-rose-50 px-4 py-3 border-b border-rose-100 font-bold text-rose-800 text-sm flex justify-between items-center">
                     <span><i class="fa-solid fa-arrow-up text-rose-600 mr-1.5"></i> Transaksi Pengeluaran Operasional</span>
                 </div>
-                <div class="p-4 overflow-x-auto">
-                    <table class="w-full text-left text-xs sm:text-sm">
+                <div class="p-3 sm:p-4 overflow-x-auto">
+                    <table class="w-full min-w-[520px] text-left text-xs sm:text-sm">
                         <thead>
                             <tr class="text-slate-400 border-b border-slate-200">
-                                <th class="pb-2 w-20">Tgl</th>
-                                <th class="pb-2">Uraian / Keterangan Pengeluaran</th>
-                                <th class="pb-2 w-28">Akad</th>
-                                <th class="pb-2 text-right">Nominal</th>
-                                <th class="pb-2 text-center col-action hidden w-20">Aksi</th>
+                                <th class="pb-2 pr-2 w-16 whitespace-nowrap">Tgl</th>
+                                <th class="pb-2 pr-2">Uraian / Keterangan Pengeluaran</th>
+                                <th class="pb-2 px-2 w-24 whitespace-nowrap">Akad</th>
+                                <th class="pb-2 pl-2 text-right whitespace-nowrap">Nominal</th>
+                                <th class="pb-2 text-center col-action hidden w-16 whitespace-nowrap">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="tblPengeluaran" class="divide-y divide-slate-100">
@@ -341,8 +341,8 @@
                         </tbody>
                         <tfoot>
                             <tr class="font-bold bg-rose-50/70 border-t-2 border-rose-200">
-                                <td colspan="3" class="py-3 text-rose-900">TOTAL PENGELUARAN</td>
-                                <td id="tblTotalPengeluaran" class="py-3 text-right text-rose-700">Rp 0</td>
+                                <td colspan="3" class="py-3 pr-2 text-rose-900 whitespace-nowrap">TOTAL PENGELUARAN</td>
+                                <td id="tblTotalPengeluaran" class="py-3 pl-2 text-right text-rose-700 whitespace-nowrap">Rp 0</td>
                                 <td class="col-action hidden"></td>
                             </tr>
                         </tfoot>
@@ -1062,7 +1062,7 @@
                     return `
                         <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
                             <span class="text-xs font-semibold text-slate-600">${item.nama}</span>
-                            <span class="text-sm font-bold ${colorClass}">${formatRp(val)}</span>
+                            <span class="text-sm font-bold ${colorClass} whitespace-nowrap">${formatRp(val)}</span>
                         </div>
                     `;
                 }).join('');
@@ -1072,11 +1072,11 @@
 
             document.getElementById('tblPemasukan').innerHTML = data.listPemasukan.length ? data.listPemasukan.map((i, idx) => `
                 <tr>
-                    <td class="py-2.5 text-slate-400 font-mono text-xs">${i.tgl || '-'}</td>
-                    <td class="py-2.5 text-slate-700">${i.ket}</td>
-                    <td class="py-2.5"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-semibold">${i.akad}</span></td>
-                    <td class="py-2.5 text-right font-semibold ${i.nominal < 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatRp(i.nominal)}</td>
-                    <td class="py-2.5 text-center col-action ${isAdmin ? '' : 'hidden'}">
+                    <td class="py-2.5 pr-2 text-slate-400 font-mono text-xs whitespace-nowrap">${i.tgl || '-'}</td>
+                    <td class="py-2.5 pr-2 text-slate-700">${i.ket}</td>
+                    <td class="py-2.5 px-2 whitespace-nowrap"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-semibold">${i.akad}</span></td>
+                    <td class="py-2.5 pl-2 text-right font-semibold whitespace-nowrap ${i.nominal < 0 ? 'text-rose-600' : 'text-emerald-600'}">${formatRp(i.nominal)}</td>
+                    <td class="py-2.5 text-center whitespace-nowrap col-action ${isAdmin ? '' : 'hidden'}">
                         <button onclick="openEditModal('pemasukan', ${idx})" class="text-blue-600 hover:text-blue-800 text-xs font-semibold mr-1.5"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteTransaction('pemasukan', ${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-semibold"><i class="fa-solid fa-trash"></i></button>
                     </td>
@@ -1085,11 +1085,11 @@
 
             document.getElementById('tblPengeluaran').innerHTML = data.listPengeluaran.length ? data.listPengeluaran.map((i, idx) => `
                 <tr>
-                    <td class="py-2.5 text-slate-400 font-mono text-xs">${i.tgl || '-'}</td>
-                    <td class="py-2.5 text-slate-700">${i.ket}</td>
-                    <td class="py-2.5"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-semibold">${i.akad}</span></td>
-                    <td class="py-2.5 text-right font-semibold text-rose-600">${formatRp(i.nominal)}</td>
-                    <td class="py-2.5 text-center col-action ${isAdmin ? '' : 'hidden'}">
+                    <td class="py-2.5 pr-2 text-slate-400 font-mono text-xs whitespace-nowrap">${i.tgl || '-'}</td>
+                    <td class="py-2.5 pr-2 text-slate-700">${i.ket}</td>
+                    <td class="py-2.5 px-2 whitespace-nowrap"><span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-semibold">${i.akad}</span></td>
+                    <td class="py-2.5 pl-2 text-right font-semibold text-rose-600 whitespace-nowrap">${formatRp(i.nominal)}</td>
+                    <td class="py-2.5 text-center whitespace-nowrap col-action ${isAdmin ? '' : 'hidden'}">
                         <button onclick="openEditModal('pengeluaran', ${idx})" class="text-blue-600 hover:text-blue-800 text-xs font-semibold mr-1.5"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteTransaction('pengeluaran', ${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-semibold"><i class="fa-solid fa-trash"></i></button>
                     </td>
@@ -1582,11 +1582,11 @@
             if (weekData.listTx && weekData.listTx.length > 0) {
                 tbody.innerHTML = weekData.listTx.map((tx, idx) => `
                     <tr>
-                        <td class="py-2.5 text-slate-500 text-xs font-mono">${tx.tgl}</td>
-                        <td class="py-2.5 font-medium text-slate-700">${tx.ket}</td>
-                        <td class="py-2.5 text-right font-semibold text-emerald-600">${tx.type === 'masuk' ? formatRp(tx.nominal) : '-'}</td>
-                        <td class="py-2.5 text-right font-semibold text-rose-600">${tx.type === 'keluar' ? formatRp(tx.nominal) : '-'}</td>
-                        <td class="py-2.5 text-center col-action ${isAdmin ? '' : 'hidden'}">
+                        <td class="py-2.5 pr-2 text-slate-500 text-xs font-mono whitespace-nowrap">${tx.tgl}</td>
+                        <td class="py-2.5 pr-2 font-medium text-slate-700">${tx.ket}</td>
+                        <td class="py-2.5 px-2 text-right font-semibold text-emerald-600 whitespace-nowrap">${tx.type === 'masuk' ? formatRp(tx.nominal) : '-'}</td>
+                        <td class="py-2.5 pl-2 text-right font-semibold text-rose-600 whitespace-nowrap">${tx.type === 'keluar' ? formatRp(tx.nominal) : '-'}</td>
+                        <td class="py-2.5 text-center whitespace-nowrap col-action ${isAdmin ? '' : 'hidden'}">
                             <button onclick="openJumatEditModal(${idx})" class="text-blue-600 hover:text-blue-800 text-xs font-semibold mr-1.5"><i class="fa-solid fa-pen"></i></button>
                             <button onclick="deleteJumatTx(${idx})" class="text-rose-600 hover:text-rose-800 text-xs font-semibold"><i class="fa-solid fa-trash"></i></button>
                         </td>
@@ -1603,7 +1603,7 @@
                     containerAkad.innerHTML = listAkad.map(item => `
                         <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
                             <span class="text-xs font-semibold text-slate-700">${item.nama}</span>
-                            <span class="text-sm font-bold text-emerald-600">${formatRp(item.nominal)}</span>
+                            <span class="text-sm font-bold text-emerald-600 whitespace-nowrap">${formatRp(item.nominal)}</span>
                         </div>
                     `).join('');
                 } else {
