@@ -140,7 +140,7 @@
                 <div class="bg-white rounded-xl border border-emerald-200 p-4 mb-4 shadow-sm">
                     <div class="flex justify-between items-center mb-3">
                         <p class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-wallet text-purple-600"></i> Rincian Saldo Akhir per Akad / Dana (Pekan Ini)
+                            <i class="fa-solid fa-wallet text-purple-600"></i> Rincian Saldo Akhir per Akad (Pekan Ini)
                         </p>
                     </div>
                     <div id="containerJumatAkad" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -273,10 +273,10 @@
                 </div>
             </div>
 
-            <!-- Rincian Saldo per Akad / Dana -->
+            <!-- Rincian Saldo per Akad -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
                 <p class="text-xs font-bold text-slate-600 mb-3 flex items-center gap-1.5">
-                    <i class="fa-solid fa-wallet text-purple-600"></i> Rincian Saldo Akhir per Akad / Dana
+                    <i class="fa-solid fa-wallet text-purple-600"></i> Rincian Saldo Akhir per Akad
                 </p>
                 <div id="containerAkad" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg flex justify-between items-center">
@@ -1946,19 +1946,19 @@
 
             let currentY = doc.lastAutoTable.finalY + 6;
 
-            // TABEL 2 (BARU): Rincian Saldo Akhir per Akad / Dana Pekan Ini
+            // TABEL 2 (BARU): Rincian Saldo Akhir per Akad Pekan Ini
             const listAkad = weekData.rincianAkad || [];
             if (listAkad.length > 0) {
                 doc.setFontSize(10);
                 doc.setFont("helvetica", "bold");
                 doc.setTextColor(109, 40, 217); // Warna Ungu Presisi
-                doc.text("RINCIAN SALDO AKHIR PER AKAD / DANA", 14, currentY);
+                doc.text("RINCIAN SALDO AKHIR PER Akad", 14, currentY);
 
                 const akadBody = listAkad.map(a => [a.nama, formatRp(a.nominal)]);
 
                 doc.autoTable({
                     startY: currentY + 3,
-                    head: [["Jenis Infak / Akad / Dana", "Saldo Akhir (Rp)"]],
+                    head: [["Jenis Infak / Akad", "Saldo Akhir (Rp)"]],
                     body: akadBody,
                     theme: 'striped',
                     headStyles: { fillColor: [124, 58, 237], textColor: 255 }, // Header Ungu
