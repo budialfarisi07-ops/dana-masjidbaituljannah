@@ -121,6 +121,7 @@
                     <div class="bg-blue-600 text-white p-3.5 rounded-xl shadow-sm">
                         <p class="text-[11px] opacity-90">Saldo Awal Pekan</p>
                         <p id="jumatSaldoAwal" class="text-sm sm:text-base font-extrabold mt-1">Rp 0</p>
+                        <p id="jumatSaldoAwalMinus" class="hidden text-[11px] font-bold text-rose-200 mt-0.5">(Minus)</p>
                     </div>
                     <div class="bg-emerald-600 text-white p-3.5 rounded-xl shadow-sm">
                         <p class="text-[11px] opacity-90">Pemasukan Pekan Ini</p>
@@ -133,6 +134,7 @@
                     <div class="bg-purple-600 text-white p-3.5 rounded-xl shadow-sm">
                         <p class="text-[11px] opacity-90">Saldo Akhir Pekan</p>
                         <p id="jumatSaldoAkhir" class="text-sm sm:text-base font-extrabold mt-1">Rp 0</p>
+                        <p id="jumatSaldoAkhirMinus" class="hidden text-[11px] font-bold text-rose-200 mt-0.5">(Minus)</p>
                     </div>
                 </div>
                 
@@ -258,6 +260,7 @@
                 <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                     <p class="text-[11px] text-slate-500 font-medium">Saldo Awal</p>
                     <p id="txtSaldoAwal" class="text-sm sm:text-base font-bold text-slate-700 mt-1">Rp 0</p>
+                    <p id="txtSaldoAwalMinus" class="hidden text-[11px] font-bold text-rose-600 mt-0.5">(Minus)</p>
                 </div>
                 <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                     <p class="text-[11px] text-slate-500 font-medium">Total Pemasukan</p>
@@ -270,6 +273,7 @@
                 <div class="bg-purple-50 p-3.5 rounded-xl border border-purple-200 shadow-sm">
                     <p class="text-[11px] text-purple-700 font-bold">Total Saldo Akhir</p>
                     <p id="txtSaldoAkhir" class="text-base sm:text-lg font-extrabold text-purple-900 mt-1">Rp 0</p>
+                    <p id="txtSaldoAkhirMinus" class="hidden text-[11px] font-bold text-rose-600 mt-0.5">(Minus)</p>
                 </div>
             </div>
 
@@ -571,6 +575,18 @@
             }
             return "Rp " + val.toLocaleString("id-ID");
         };
+
+        function updateMinusBadge(elId, value) {
+            const badgeEl = document.getElementById(elId);
+            if (!badgeEl) return;
+            if ((Number(value) || 0) < 0) {
+                badgeEl.textContent = "(Minus)";
+                badgeEl.classList.remove("hidden");
+            } else {
+                badgeEl.textContent = "";
+                badgeEl.classList.add("hidden");
+            }
+        }
 
         function getStoredPin() {
             return localStorage.getItem('admin_pin_key') || '1234';
@@ -1008,9 +1024,11 @@
                     statusEl.className = "font-semibold text-rose-500";
                 }
                 document.getElementById('txtSaldoAwal').innerText = "Rp 0";
+                updateMinusBadge('txtSaldoAwalMinus', 0);
                 document.getElementById('txtPemasukan').innerText = "Rp 0";
                 document.getElementById('txtPengeluaran').innerText = "Rp 0";
                 document.getElementById('txtSaldoAkhir').innerText = "Rp 0";
+                updateMinusBadge('txtSaldoAkhirMinus', 0);
                 if (document.getElementById('tblTotalPemasukan')) document.getElementById('tblTotalPemasukan').innerText = "Rp 0";
                 if (document.getElementById('tblTotalPengeluaran')) document.getElementById('tblTotalPengeluaran').innerText = "Rp 0";
                 if (containerAkadEl) {
@@ -1045,6 +1063,7 @@
             const elSaldoAwal = document.getElementById('txtSaldoAwal');
             elSaldoAwal.innerText = formatRp(data.saldoAwal);
             elSaldoAwal.className = data.saldoAwal < 0 ? "text-sm sm:text-base font-bold text-rose-600 mt-1" : "text-sm sm:text-base font-bold text-slate-700 mt-1";
+            updateMinusBadge('txtSaldoAwalMinus', data.saldoAwal);
 
             document.getElementById('txtPemasukan').innerText = formatRp(data.totalMasuk);
             document.getElementById('txtPengeluaran').innerText = formatRp(data.totalKeluar);
@@ -1054,6 +1073,7 @@
             const elSaldoAkhir = document.getElementById('txtSaldoAkhir');
             elSaldoAkhir.innerText = formatRp(totalSaldoAkhirPas);
             elSaldoAkhir.className = totalSaldoAkhirPas < 0 ? "text-base sm:text-lg font-extrabold text-rose-600 mt-1" : "text-base sm:text-lg font-extrabold text-purple-900 mt-1";
+            updateMinusBadge('txtSaldoAkhirMinus', totalSaldoAkhirPas);
 
             if (containerAkadEl) {
                 containerAkadEl.innerHTML = akadList.map(item => {
@@ -1571,9 +1591,11 @@
             let saldoAkhirPekan = saldoAwalPekan + totalMasuk - totalKeluar;
 
             document.getElementById('jumatSaldoAwal').innerText = formatRp(saldoAwalPekan);
+            updateMinusBadge('jumatSaldoAwalMinus', saldoAwalPekan);
             document.getElementById('jumatPemasukan').innerText = formatRp(totalMasuk);
             document.getElementById('jumatPengeluaran').innerText = formatRp(totalKeluar);
             document.getElementById('jumatSaldoAkhir').innerText = formatRp(saldoAkhirPekan);
+            updateMinusBadge('jumatSaldoAkhirMinus', saldoAkhirPekan);
 
             document.getElementById('jumatTotalMasuk').innerText = formatRp(totalMasuk);
             document.getElementById('jumatTotalKeluar').innerText = formatRp(totalKeluar);
